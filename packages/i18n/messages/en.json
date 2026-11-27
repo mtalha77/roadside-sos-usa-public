@@ -74,7 +74,9 @@
         "business": "Business",
         "system": "System"
       },
-      "menu": "Menu"
+      "menu": "Menu",
+      "glossary": "Glossary",
+      "expand": "Expand the menu"
     },
     "demoControls": {
       "title": "Demo controls",
@@ -2243,6 +2245,9 @@
     },
     "help": {
       "about": "About {term}"
+    },
+    "glossary": {
+      "title": "Glossary"
     }
   },
   "emails": {

@@ -36,6 +36,8 @@ const SHELL_KEYS = [
   "actions",
   "toggleTheme",
   "shortcuts",
+  "glossary",
+  "expand",
   "close",
   "allMarkets",
   "marketsCount",
@@ -144,6 +146,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     : { data: null };
   return (
     <AdminShell
+      userId={ctx.userId}
       sections={sectionsFor(ctx.role)
         // Calls are a backup channel: hidden entirely when phones are not enabled (RSOS-110).
         .filter((s) => s.key !== "calls" || phonesEnabled())
