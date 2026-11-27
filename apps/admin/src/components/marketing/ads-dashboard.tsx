@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { z } from "zod";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { HelpTh } from "@/components/help/help-th";
 
 export const AdRow = z.object({
   day: z.string(),
@@ -178,9 +179,9 @@ export async function AdsDashboard({
                     "roas",
                   ] as const
                 ).map((k) => (
-                  <th key={k} scope="col" className="py-2 pr-3 font-medium">
+                  <HelpTh help={`col.${k}`} key={k} className="py-2 pr-3 font-medium">
                     {t(`cols.${k}`)}
-                  </th>
+                  </HelpTh>
                 ))}
               </tr>
             </thead>

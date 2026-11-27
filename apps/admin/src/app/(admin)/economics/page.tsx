@@ -8,6 +8,7 @@ import { EconomicsForm } from "@/components/economics/economics-form";
 import { getAdminContext } from "@/lib/admin";
 import { getModelHistory, getModels, modelTable } from "@/lib/economics";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -97,6 +98,7 @@ export default async function EconomicsPage({
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <PageIntro page="economics" />
           <p className="text-sm text-muted-foreground">{t("lead")}</p>
         </div>
         <Link
@@ -125,16 +127,16 @@ export default async function EconomicsPage({
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-muted/80 text-left text-muted-foreground">
                 <tr className="h-9">
-                  <th scope="col" className="px-3 font-medium">
+                  <HelpTh help="col.market" className="px-3 font-medium">
                     {t("market")}
-                  </th>
-                  <th scope="col" className="px-3 font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.scenario" className="px-3 font-medium">
                     {t("scenario")}
-                  </th>
+                  </HelpTh>
                   {cols.map(([k]) => (
-                    <th key={k} scope="col" className="px-3 text-right font-medium">
+                    <HelpTh help={`col.${k}`} key={k} className="px-3 text-right font-medium">
                       {t(`cols.${k}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>

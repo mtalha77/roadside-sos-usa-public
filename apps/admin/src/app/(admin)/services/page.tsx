@@ -8,6 +8,7 @@ import Link from "next/link";
 import { getAdminContext } from "@/lib/admin";
 import { setQuestionAction } from "@/lib/service-actions";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -66,7 +67,7 @@ export default async function ServicesPage({
     <main id="main" className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("lead")}</p>
+        <PageIntro page="services" />
       </header>
       {sp.done ? <Alert tone="success" title={t("saved")} /> : null}
       {sp.error ? <Alert tone="critical" title={t("error")} /> : null}

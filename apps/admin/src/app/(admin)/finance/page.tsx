@@ -10,6 +10,7 @@ import { BookingFeeTable } from "@/components/booking/booking-fee-table";
 import { getBookingFeeReport } from "@/lib/booking-report";
 import { getOutstandingCredit } from "@/lib/credits";
 import { demoLedger, demoRevenue } from "@/lib/finance";
+import { Help, HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -84,6 +85,7 @@ export default async function FinancePage({
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <PageIntro page="finance" />
         <Button asChild variant="outline">
           <a href="/finance/export" download>
             {t("export")}
@@ -92,10 +94,22 @@ export default async function FinancePage({
       </header>
       {ctx.demo ? <p className="text-sm text-muted-foreground">{t("demo")}</p> : null}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t("kinds.fee")} value={money(sum("fee"))} />
-        <StatCard label={t("kinds.top_up")} value={money(sum("top_up"))} />
-        <StatCard label={t("kinds.credit")} value={money(sum("credit"))} />
-        <StatCard label={t("kinds.plan")} value={money(sum("plan"))} />
+        <StatCard help={<Help id="kpi.fee" />} label={t("kinds.fee")} value={money(sum("fee"))} />
+        <StatCard
+          help={<Help id="kpi.top_up" />}
+          label={t("kinds.top_up")}
+          value={money(sum("top_up"))}
+        />
+        <StatCard
+          help={<Help id="kpi.credit" />}
+          label={t("kinds.credit")}
+          value={money(sum("credit"))}
+        />
+        <StatCard
+          help={<Help id="kpi.plan" />}
+          label={t("kinds.plan")}
+          value={money(sum("plan"))}
+        />
       </div>
       {/* RSOS-117: customer booking fees, its own revenue line (off by default everywhere). */}
       <BookingFeeTable rows={bookingFees} markets={ctx.markets} money />
@@ -114,9 +128,9 @@ export default async function FinancePage({
               <thead className="border-b text-left text-muted-foreground">
                 <tr>
                   {(["market", "outstanding", "providers", "used", "expired"] as const).map((k) => (
-                    <th key={k} scope="col" className="py-2 pr-3 font-medium">
+                    <HelpTh help={`col.${k}`} key={k} className="py-2 pr-3 font-medium">
                       {tc(`cols.${k}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>
@@ -185,9 +199,9 @@ export default async function FinancePage({
               <thead className="border-b text-left text-muted-foreground">
                 <tr>
                   {["date", "provider", "market", "type", "job", "amount"].map((k) => (
-                    <th key={k} scope="col" className="px-4 py-3 font-medium">
+                    <HelpTh help={`col.${k}`} key={k} className="px-4 py-3 font-medium">
                       {t(`cols.${k}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>

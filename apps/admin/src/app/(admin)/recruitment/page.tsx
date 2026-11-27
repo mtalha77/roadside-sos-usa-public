@@ -5,6 +5,7 @@ import { Pipeline } from "@/components/recruitment/pipeline";
 import { getAdminContext } from "@/lib/admin";
 import { demoNow } from "@/lib/demo-clock";
 import { listLeads, STAGES } from "@/lib/recruitment";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export default async function RecruitmentPage() {
   return (
     <main id="main" className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="recruitment" />
       <section aria-labelledby="cov-h" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <h2 id="cov-h" className="sr-only">
           {t("coverage")}

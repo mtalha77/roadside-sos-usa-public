@@ -103,11 +103,11 @@
       "online": "online",
       "lanes": {
         "new": "New",
-        "quoting": "Quoting",
-        "picked": "Picked",
+        "quoting": "Getting quotes",
+        "picked": "Booked",
         "en_route": "On the way",
         "on_site": "On site",
-        "closing": "Needs closing"
+        "closing": "Needs help"
       },
       "demo": "Demo",
       "real": "Real",
@@ -149,7 +149,18 @@
       "moreActions": "More",
       "sourceWebsite": "Website",
       "sourceCall": "Call",
-      "instant": "Instant ≤ ${price}"
+      "instant": "Instant ≤ ${price}",
+      "explainer": "Requests move left to right: New → Quoting → Booked → On the way → On site → Done. Most move by themselves. Step in only on cards marked Needs help.",
+      "dismiss": "Got it",
+      "legend": "map pins",
+      "status": {
+        "noQuotes": "No quotes yet, {min} min. Call nearby providers?",
+        "quoting": "{count} quotes in. Waiting for the customer to pick.",
+        "picked": "Booked with {provider}. They should leave soon.",
+        "en_route": "{provider} is on the way.",
+        "on_site": "{provider} is with the customer.",
+        "closing": "Stuck or late. Open it, check, and close or reassign."
+      }
     },
     "requests": {
       "title": "Requests",
@@ -2229,6 +2240,9 @@
         "net": "Net booking fees",
         "rate": "Paid share"
       }
+    },
+    "help": {
+      "about": "About {term}"
     }
   },
   "emails": {

@@ -9,6 +9,7 @@ import { TestTraffic } from "@/components/settings/test-traffic";
 import { TextsPanel } from "@/components/settings/texts-panel";
 import { getAdminContext } from "@/lib/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -80,6 +81,7 @@ export default async function SettingsPage({
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="settings" />
       <nav aria-label={t("sections")} className="flex gap-1 overflow-x-auto border-b">
         {TABS.map((x) => (
           <Link

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { getAdminContext } from "@/lib/admin";
 import { demoNow } from "@/lib/demo-clock";
 import { listRequests } from "@/lib/requests";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,7 @@ export default async function RequestsPage({
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="requests" />
       <form role="search" className="flex gap-2">
         <label htmlFor="rq" className="sr-only">
           {t("search")}
@@ -66,24 +68,24 @@ export default async function RequestsPage({
             <caption className="sr-only">{t("title")}</caption>
             <thead className="border-b text-left text-muted-foreground">
               <tr>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <HelpTh help="col.code" className="px-4 py-3 font-medium">
                   {t("code")}
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                </HelpTh>
+                <HelpTh help="col.service" className="px-4 py-3 font-medium">
                   {t("service")}
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                </HelpTh>
+                <HelpTh help="col.market" className="px-4 py-3 font-medium">
                   {t("market")}
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                </HelpTh>
+                <HelpTh help="col.status" className="px-4 py-3 font-medium">
                   {t("status")}
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                </HelpTh>
+                <HelpTh help="col.driver" className="px-4 py-3 font-medium">
                   {t("driver")}
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                </HelpTh>
+                <HelpTh help="col.created" className="px-4 py-3 font-medium">
                   {t("created")}
-                </th>
+                </HelpTh>
               </tr>
             </thead>
             <tbody className="divide-y">

@@ -23,6 +23,7 @@
     "./legal": "./src/legal.ts",
     "./demo": "./src/demo.ts",
     "./features": "./src/features.ts",
+    "./help-text": "./src/help-text.ts",
     "./demo-fixtures": "./src/demo-fixtures.ts",
     "./adapters": "./src/adapters.ts",
     "./permissions": "./src/permissions.ts",

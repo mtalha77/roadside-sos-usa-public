@@ -5,6 +5,7 @@ import { AdsDashboard } from "@/components/marketing/ads-dashboard";
 import { SpendForm } from "@/components/marketing/spend-form";
 import { getAdminContext } from "@/lib/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +54,7 @@ export default async function MarketingPage({
   return (
     <main id="main" className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="marketing" />
       <form className="flex flex-wrap items-end gap-3" method="get">
         <label className="flex flex-col gap-1 text-sm font-medium">
           {t("from")}
@@ -110,9 +112,9 @@ export default async function MarketingPage({
                       "perCompleted",
                     ] as const
                   ).map((c) => (
-                    <th key={c} scope="col" className="py-2 pr-3 font-medium">
+                    <HelpTh help={`col.${c}`} key={c} className="py-2 pr-3 font-medium">
                       {t(`cols.${c}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>

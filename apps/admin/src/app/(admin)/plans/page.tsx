@@ -22,6 +22,7 @@ import {
   PLAN_KEYS,
   previewPriceChange,
 } from "@/lib/plans";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -102,6 +103,7 @@ export default async function PlansPage({
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <PageIntro page="plans" />
         <p className="text-sm text-muted-foreground">
           {t("lead")}{" "}
           <Link href="/pricing" className="underline underline-offset-4">
@@ -288,13 +290,13 @@ export default async function PlansPage({
             <caption className="sr-only">{t("prices.title")}</caption>
             <thead className="border-b text-muted-foreground">
               <tr>
-                <th scope="col" className={th}>
+                <HelpTh help="col.market" className={th}>
                   {t("market")}
-                </th>
+                </HelpTh>
                 {PLAN_KEYS.map((p) => (
-                  <th key={p} scope="col" className={th}>
+                  <HelpTh key={p} help={`col.${p}`} className={th}>
                     {data.catalog.find((c) => c.plan === p)?.name ?? p}
-                  </th>
+                  </HelpTh>
                 ))}
               </tr>
             </thead>
@@ -441,18 +443,18 @@ export default async function PlansPage({
                       <caption className="sr-only">{t("prices.previewTitle")}</caption>
                       <thead className="border-b text-muted-foreground">
                         <tr>
-                          <th scope="col" className={th}>
+                          <HelpTh help="col.provider" className={th}>
                             {t("provider")}
-                          </th>
-                          <th scope="col" className={th}>
+                          </HelpTh>
+                          <HelpTh help="col.pays" className={th}>
                             {t("prices.pays")}
-                          </th>
-                          <th scope="col" className={th}>
+                          </HelpTh>
+                          <HelpTh help="col.willPay" className={th}>
                             {t("prices.willPay")}
-                          </th>
-                          <th scope="col" className={th}>
+                          </HelpTh>
+                          <HelpTh help="col.appliesFrom" className={th}>
                             {t("prices.appliesFrom")}
-                          </th>
+                          </HelpTh>
                         </tr>
                       </thead>
                       <tbody className="divide-y">
@@ -754,13 +756,13 @@ export default async function PlansPage({
                   {(
                     ["provider", "plan", "market", "since", "paid", "status", "actions"] as const
                   ).map((k) => (
-                    <th key={k} scope="col" className={th}>
+                    <HelpTh help={`col.${k}`} key={k} className={th}>
                       {k === "provider"
                         ? t("provider")
                         : k === "market"
                           ? t("market")
                           : t(`subscribers.${k}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>

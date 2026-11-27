@@ -10,6 +10,7 @@ import { DocumentReview } from "@/components/providers/document-review";
 import { getAdminContext } from "@/lib/admin";
 import { demoNow } from "@/lib/demo-clock";
 import { demoDocuments, listProviders } from "@/lib/providers";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 const TABS = ["table", "map", "review"] as const;
@@ -61,6 +62,7 @@ export default async function ProvidersPage({
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="providers" />
       <nav aria-label={t("views")} className="flex gap-1 overflow-x-auto border-b">
         {TABS.map((x) => (
           <Link
@@ -162,33 +164,33 @@ export default async function ProvidersPage({
                 <caption className="sr-only">{t("title")}</caption>
                 <thead className="border-b text-left text-muted-foreground">
                   <tr>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    <HelpTh help="col.name" className="px-4 py-3 font-medium">
                       {t("name")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.status" className="px-4 py-3 font-medium">
                       {t("status")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.market" className="px-4 py-3 font-medium">
                       {t("market")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.trucks" className="px-4 py-3 font-medium">
                       {t("trucks")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.rating" className="px-4 py-3 font-medium">
                       {t("rating")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.online" className="px-4 py-3 font-medium">
                       {t("online")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.responseRate" className="px-4 py-3 font-medium">
                       {t("responseRate")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.medianQuote" className="px-4 py-3 font-medium">
                       {t("medianQuote")}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    </HelpTh>
+                    <HelpTh help="col.bookingRate" className="px-4 py-3 font-medium">
                       {t("bookingRate")}
-                    </th>
+                    </HelpTh>
                   </tr>
                 </thead>
                 <tbody className="divide-y">

@@ -103,11 +103,11 @@
       "online": "en línea",
       "lanes": {
         "new": "Nuevas",
-        "quoting": "Cotizando",
-        "picked": "Elegidas",
+        "quoting": "Recibiendo precios",
+        "picked": "Reservadas",
         "en_route": "En camino",
         "on_site": "En el lugar",
-        "closing": "Por cerrar"
+        "closing": "Necesitan ayuda"
       },
       "demo": "Demo",
       "real": "Real",
@@ -149,7 +149,18 @@
       "moreActions": "Más",
       "sourceWebsite": "Sitio web",
       "sourceCall": "Llamada",
-      "instant": "Instantánea ≤ ${price}"
+      "instant": "Instantánea ≤ ${price}",
+      "explainer": "Las solicitudes avanzan de izquierda a derecha: Nueva → Precios → Reservada → En camino → En el lugar → Terminada. La mayoría avanza sola. Interviene solo en las tarjetas marcadas Necesitan ayuda.",
+      "dismiss": "Entendido",
+      "legend": "marcadores del mapa",
+      "status": {
+        "noQuotes": "Sin precios aún, {min} min. ¿Llamar a proveedores cercanos?",
+        "quoting": "{count} precios recibidos. Esperando que el cliente elija.",
+        "picked": "Reservada con {provider}. Debería salir pronto.",
+        "en_route": "{provider} va en camino.",
+        "on_site": "{provider} está con el cliente.",
+        "closing": "Atascada o tarde. Ábrela, revisa y ciérrala o reasígnala."
+      }
     },
     "requests": {
       "title": "Solicitudes",
@@ -2229,6 +2240,9 @@
         "net": "Cargos netos",
         "rate": "Porcentaje que pagó"
       }
+    },
+    "help": {
+      "about": "Acerca de {term}"
     }
   },
   "emails": {

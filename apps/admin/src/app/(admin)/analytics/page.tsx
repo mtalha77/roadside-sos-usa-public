@@ -14,6 +14,7 @@ import { BookingAnalytics } from "@/components/analytics/booking-analytics";
 import { getMetricData, getServiceNames } from "@/lib/booking-metrics";
 import { BookingFeeTable } from "@/components/booking/booking-fee-table";
 import { getBookingFeeReport } from "@/lib/booking-report";
+import { Help, PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -163,6 +164,7 @@ export default async function AnalyticsPage({
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <header className="flex flex-col gap-3">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <PageIntro page="analytics" />
         <nav aria-label={t("viewLabel")} className="flex flex-wrap gap-2">
           {views.map((v) => (
             <Link
@@ -233,7 +235,10 @@ export default async function AnalyticsPage({
           {cards.map(([k, value, expected, tone]) => (
             <div key={k} className="flex flex-col gap-1 rounded-xl border bg-card p-4">
               <dt className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-                {t(`cards.${k}`)}
+                <span className="flex items-center gap-0.5">
+                  {t(`cards.${k}`)}
+                  <Help id={`kpi.${k}`} term={t(`cards.${k}`)} />
+                </span>
                 {tag}
               </dt>
               <dd className="text-2xl font-semibold tabular-nums">{value}</dd>

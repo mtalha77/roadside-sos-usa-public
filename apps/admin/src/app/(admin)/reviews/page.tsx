@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ReviewQueue } from "@/components/reviews/review-queue";
 import { getAdminContext } from "@/lib/admin";
 import { demoNow } from "@/lib/demo-clock";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +69,7 @@ export default async function ReviewsPage() {
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="reviews" />
       {ctx.demo ? <p className="text-sm text-muted-foreground">{t("demo")}</p> : null}
       {reviews.length === 0 ? (
         <EmptyState title={t("none")} />

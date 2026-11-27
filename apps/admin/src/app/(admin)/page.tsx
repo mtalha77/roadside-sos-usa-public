@@ -13,6 +13,7 @@ import { demoNow } from "@/lib/demo-clock";
 import { getToday } from "@/lib/today";
 import { BookingSpeed } from "@/components/analytics/booking-analytics";
 import { getMetricData, getServiceNames } from "@/lib/booking-metrics";
+import { Help, HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +69,7 @@ export default async function TodayPage({
   const strip = [
     {
       label: td("strip.needAction"),
+      help: "kpi.needAction",
       value: today.needAction,
       hint:
         today.oldestWaiting !== null
@@ -76,15 +78,28 @@ export default async function TodayPage({
       tone: today.needAction ? "warning" : null,
     },
     // Online booking first (RSOS-110); unanswered calls only when phones are enabled.
-    { label: td("strip.noQuote"), value: today.noQuote, hint: td("strip.noQuoteHint") },
+    {
+      label: td("strip.noQuote"),
+      help: "kpi.noQuote",
+      value: today.noQuote,
+      hint: td("strip.noQuoteHint"),
+    },
     {
       // Online now where presence is known (demo supply); otherwise verified providers.
       label: today.days.some((d) => d.online !== null) ? td("strip.online") : td("strip.verified"),
+      help: today.days.some((d) => d.online !== null) ? "kpi.online" : "kpi.verified",
       value: today.days.reduce((n, d) => n + (d.online ?? d.verified), 0),
       hint: today.days.map((d) => `${d.name} ${d.online ?? d.verified}`).join(" · "),
     },
     ...(phonesEnabled()
-      ? [{ label: td("strip.missedCalls"), value: today.missedCalls, hint: td("strip.last24h") }]
+      ? [
+          {
+            label: td("strip.missedCalls"),
+            help: "kpi.missedCalls",
+            value: today.missedCalls,
+            hint: td("strip.last24h"),
+          },
+        ]
       : []),
   ];
   return (
@@ -93,7 +108,7 @@ export default async function TodayPage({
       <header className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{t("sections.today")}</h1>
-          <p className="text-sm text-muted-foreground">{td("lead")}</p>
+          <PageIntro page="today" />
         </div>
         <PageTourButton tour="admin.page.today" label={tt("page")} />
       </header>
@@ -108,7 +123,10 @@ export default async function TodayPage({
               key={s.label}
               className={`flex flex-col gap-1 rounded-xl border bg-card p-4 ${s.tone === "warning" ? "border-warning" : ""}`}
             >
-              <dt className="text-sm text-muted-foreground">{s.label}</dt>
+              <dt className="flex items-center gap-0.5 text-sm text-muted-foreground">
+                {s.label}
+                <Help id={s.help} term={s.label} />
+              </dt>
               <dd className="text-2xl font-semibold tabular-nums">{s.value}</dd>
               <dd className="truncate text-xs text-muted-foreground">{s.hint}</dd>
             </div>
@@ -228,25 +246,25 @@ export default async function TodayPage({
           <table className="w-full text-sm">
             <thead className="bg-muted/60 text-left text-muted-foreground">
               <tr className="h-9">
-                <th scope="col" className="px-3 font-medium">
+                <HelpTh help="col.market" className="px-3 font-medium">
                   {td("numbers.market")}
-                </th>
-                <th scope="col" className="px-3 text-right font-medium">
+                </HelpTh>
+                <HelpTh help="col.requests" className="px-3 text-right font-medium">
                   {td("numbers.requests")}
-                </th>
-                <th scope="col" className="px-3 text-right font-medium">
+                </HelpTh>
+                <HelpTh help="col.fill" className="px-3 text-right font-medium">
                   {td("numbers.fill")}
-                </th>
-                <th scope="col" className="px-3 text-right font-medium">
+                </HelpTh>
+                <HelpTh help="col.assign" className="px-3 text-right font-medium">
                   {td("numbers.assign")}
-                </th>
-                <th scope="col" className="px-3 text-right font-medium">
+                </HelpTh>
+                <HelpTh help="col.completed" className="px-3 text-right font-medium">
                   {td("numbers.completed")}
-                </th>
+                </HelpTh>
                 {money ? (
-                  <th scope="col" className="px-3 text-right font-medium">
+                  <HelpTh help="col.fees" className="px-3 text-right font-medium">
                     {td("numbers.fees")}
-                  </th>
+                  </HelpTh>
                 ) : null}
               </tr>
             </thead>

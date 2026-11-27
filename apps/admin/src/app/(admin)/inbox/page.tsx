@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { z } from "zod";
+import { PageIntro } from "@/components/help/help";
 import { InboxLive } from "@/components/inbox/inbox-live";
 import { PageTourButton } from "@/components/tours/admin-tours";
 import { RequestPanel } from "@/components/inbox/request-panel";
@@ -36,6 +37,10 @@ export default async function InboxPage({
       className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]"
     >
       <div className="flex min-w-0 flex-col gap-3">
+        <header className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <PageIntro page="inbox" />
+        </header>
         {/* Phone intake now opens from here and from Calls (RSOS-103). */}
         <div className="flex items-center gap-2">
           <Link

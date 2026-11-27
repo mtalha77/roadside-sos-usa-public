@@ -2,6 +2,7 @@ import type { DropRow, Speed, StepRow } from "@rsos/core/booking-metrics";
 import { formatNumber, type Locale } from "@rsos/i18n";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { HelpTh } from "@/components/help/help-th";
 
 /**
  * Booking speed and funnel panels (RSOS-111), shared by Today, Analytics and Test campaign.
@@ -106,17 +107,17 @@ export async function GroupTable({
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b text-left text-muted-foreground">
-            <th scope="col" className="py-2 font-medium">
+            <HelpTh help="col.group" className="py-2 font-medium">
               {groupLabel}
-            </th>
+            </HelpTh>
             {(["submitted", "quoted", "booked", "completed"] as const).map((s) => (
-              <th key={s} scope="col" className="py-2 text-right font-medium">
+              <HelpTh help={`col.${s}`} key={s} className="py-2 text-right font-medium">
                 {t(`steps.${s}`)}
-              </th>
+              </HelpTh>
             ))}
-            <th scope="col" className="py-2 text-right font-medium">
+            <HelpTh help="col.bookedShare" className="py-2 text-right font-medium">
               {t("bookedShare")}
-            </th>
+            </HelpTh>
           </tr>
         </thead>
         <tbody className="divide-y">
@@ -148,18 +149,18 @@ export async function DropTable({ rows }: { rows: DropRow[] }) {
         <caption className="sr-only">{t("dropTitle")}</caption>
         <thead>
           <tr className="border-b text-left text-muted-foreground">
-            <th scope="col" className="py-2 font-medium">
+            <HelpTh help="col.screen" className="py-2 font-medium">
               {t("screen")}
-            </th>
-            <th scope="col" className="py-2 text-right font-medium">
+            </HelpTh>
+            <HelpTh help="col.reached" className="py-2 text-right font-medium">
               {t("reached")}
-            </th>
-            <th scope="col" className="py-2 text-right font-medium">
+            </HelpTh>
+            <HelpTh help="col.leftShare" className="py-2 text-right font-medium">
               {t("leftShare")}
-            </th>
-            <th scope="col" className="py-2 text-right font-medium">
+            </HelpTh>
+            <HelpTh help="col.lastField" className="py-2 text-right font-medium">
               {t("lastField")}
-            </th>
+            </HelpTh>
           </tr>
         </thead>
         <tbody className="divide-y">

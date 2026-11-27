@@ -8,6 +8,7 @@ import { APPS, allHealth } from "@/lib/app-health";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { updateThresholdAction } from "@/lib/system-actions";
 import { getTranslations } from "next-intl/server";
+import { HelpTh } from "@/components/help/help-th";
 
 const card = "rounded-2xl border bg-card p-4 sm:p-5";
 const tone = (good: boolean, warn = false) => (good ? "success" : warn ? "warning" : "critical");
@@ -83,13 +84,13 @@ export async function SystemStatus() {
           <table className="w-full min-w-[28rem] text-sm">
             <thead>
               <tr className="border-b text-left">
-                <th scope="col" className="py-2 pr-3 font-medium">
+                <HelpTh help="col.adapter" className="py-2 pr-3 font-medium">
                   {t("adapter")}
-                </th>
+                </HelpTh>
                 {APPS.map((app) => (
-                  <th key={app} scope="col" className="py-2 pr-3 font-medium">
+                  <HelpTh help={`col.${app}`} key={app} className="py-2 pr-3 font-medium">
                     {t(`apps.${app}`)}
-                  </th>
+                  </HelpTh>
                 ))}
               </tr>
             </thead>
