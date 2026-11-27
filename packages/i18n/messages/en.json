@@ -1485,7 +1485,34 @@
         "bookingFeeShare": "Bookings that pay it"
       },
       "sharedStateOn": ": on",
-      "sharedStateOff": ": off"
+      "sharedStateOff": ": off",
+      "viewLabel": "Economics view",
+      "advanced": "Advanced",
+      "simple": {
+        "tab": "Simple",
+        "title": "Simple calculator",
+        "none": "No city has a saved model yet. The Owner can add one under Advanced.",
+        "city": "City",
+        "never": "Never at these numbers",
+        "verdictGain": "At these numbers {city} makes about {amount} a month before team costs.",
+        "verdictLoss": "At these numbers {city} loses about {amount} a month before team costs.",
+        "defaults": "Using defaults for fees, service mix, card fees, plans and fixed costs (saved model: {saved} jobs per 100 clicks). Change them in Advanced.",
+        "breakEvenLine": "You need about {jobs} jobs a month to cover fixed costs.",
+        "breakEvenNever": "At these numbers each job loses money, so more jobs won't cover fixed costs.",
+        "inputs": {
+          "budget": "Monthly ad budget",
+          "cpc": "Cost per click",
+          "jobsPer100": "Jobs per 100 clicks"
+        },
+        "results": {
+          "jobs": "Jobs per month",
+          "adCostPerJob": "Ad cost per job",
+          "earnPerJob": "We earn per job",
+          "profitPerJob": "Profit per job",
+          "monthlyProfit": "Monthly profit",
+          "breakEven": "Break-even jobs"
+        }
+      }
     },
     "today": {
       "lead": "What needs a person now, and how today is going in your markets.",
