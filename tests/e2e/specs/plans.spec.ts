@@ -87,6 +87,7 @@ test.describe("plans and Featured", () => {
     await expect(page.getByRole("button", { name: "Confirm the new price" })).toBeVisible();
     await expectNoA11yViolations(page);
     await expectNoHorizontalScroll(page);
-    await page.screenshot({ path: info.outputPath("admin-plans.png"), fullPage: true });
+    // The admin page is long on a phone; the viewport is enough for the record.
+    await page.screenshot({ path: info.outputPath("admin-plans.png") });
   });
 });

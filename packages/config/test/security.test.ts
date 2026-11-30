@@ -15,11 +15,11 @@ describe("securityHeaders", () => {
     );
   });
 
-  it("allows geolocation only on the public website", () => {
+  it("allows geolocation on the website and the provider portal, never the admin", () => {
     const policy = (app: "web" | "provider" | "admin") =>
       securityHeaders(app).find((h) => h.key === "Permissions-Policy")?.value;
     expect(policy("web")).toContain("geolocation=(self)");
-    expect(policy("provider")).toContain("geolocation=()");
+    expect(policy("provider")).toContain("geolocation=(self)");
     expect(policy("admin")).toContain("geolocation=()");
   });
 });

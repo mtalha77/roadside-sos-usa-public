@@ -95,8 +95,9 @@ export function buildCsp({ nonce, dev = false }: { nonce: string; dev?: boolean 
 
 /** Headers sent on every route (including static files) by next.config `headers()`. */
 export function securityHeaders(app: SecurityApp): { key: string; value: string }[] {
-  // Only the public website asks for location (drivers sharing where they are stranded).
-  const geolocation = app === "web" ? "geolocation=(self)" : "geolocation=()";
+  // Location: drivers share where they are stranded (website); providers share theirs during an
+  // active job so "Arrived" can be set near the customer (RSOS-117). Never the admin.
+  const geolocation = app === "admin" ? "geolocation=()" : "geolocation=(self)";
   return [
     { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
