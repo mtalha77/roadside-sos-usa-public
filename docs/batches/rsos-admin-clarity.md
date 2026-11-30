@@ -17,27 +17,28 @@ The owner, who is not technical, cannot tell what Dispatch, Requests, Dispatcher
 
 ## B. Plain names and page descriptions (use these exact texts)
 
-| Page | Short description under the title |
-|---|---|
-| Today | What needs your attention right now, and how today is going. |
-| Inbox | Requests and messages that need a person to act. Work from the top. |
-| Dispatch board | A live map and columns showing every open request and where it is in the process. |
-| Requests | Every request ever made, searchable. Use it to look something up, not to work live. |
-| Calls | Phone calls in and out (shown only when phones are switched on). |
-| Providers | The tow and roadside companies on the platform: their details, prices, status and performance. |
-| Recruitment | Tow companies we want to sign up, and where each one is in the sign-up process. |
-| Reviews | Customer ratings and comments about providers. |
-| Markets | The cities we work in, and whether each one is ready to go live. |
-| Pricing | Our fee per job for each service and city. |
-| Plans & pricing | Provider subscription plans (Basic, Pro, Featured) and their prices. |
-| Finance | Money in: provider fees, plan payments, wallet balances and credits. |
-| Marketing | Ad spend and results by city and ad channel. |
-| Test campaign | Results of the 14-day test in each city, to choose where to launch. |
-| Economics | A simple calculator: what we spend, what we earn, and whether a city makes money. |
-| Team & roles | Who works in the admin and what each person can see and do. |
-| Settings | Platform-wide settings. |
+| Page            | Short description under the title                                                              |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| Today           | What needs your attention right now, and how today is going.                                   |
+| Inbox           | Requests and messages that need a person to act. Work from the top.                            |
+| Dispatch board  | A live map and columns showing every open request and where it is in the process.              |
+| Requests        | Every request ever made, searchable. Use it to look something up, not to work live.            |
+| Calls           | Phone calls in and out (shown only when phones are switched on).                               |
+| Providers       | The tow and roadside companies on the platform: their details, prices, status and performance. |
+| Recruitment     | Tow companies we want to sign up, and where each one is in the sign-up process.                |
+| Reviews         | Customer ratings and comments about providers.                                                 |
+| Markets         | The cities we work in, and whether each one is ready to go live.                               |
+| Pricing         | Our fee per job for each service and city.                                                     |
+| Plans & pricing | Provider subscription plans (Basic, Pro, Featured) and their prices.                           |
+| Finance         | Money in: provider fees, plan payments, wallet balances and credits.                           |
+| Marketing       | Ad spend and results by city and ad channel.                                                   |
+| Test campaign   | Results of the 14-day test in each city, to choose where to launch.                            |
+| Economics       | A simple calculator: what we spend, what we earn, and whether a city makes money.              |
+| Team & roles    | Who works in the admin and what each person can see and do.                                    |
+| Settings        | Platform-wide settings.                                                                        |
 
 Add a "Glossary" item in the help menu with these terms, also used in tooltips:
+
 - **Request:** a customer asking for help (for example "my car won't start, I'm at this address").
 - **Quote:** a provider's price and arrival time for a request.
 - **Booking / picked:** the customer chose a provider (or Instant book chose one). This is when the provider's fee is reserved.
@@ -64,6 +65,7 @@ Replace the default view with a **Simple** view; keep the full model under an "A
 **Simple view, one city at a time (city picker at top):**
 
 Three inputs only, each with a slider and a tooltip:
+
 1. **Monthly ad budget** (default 4,000 USD)
 2. **Cost per click** (default from the city)
 3. **Jobs per 100 clicks** (default 17, which is 25% of clicks become requests × 70% get booked)
@@ -71,6 +73,7 @@ Three inputs only, each with a slider and a tooltip:
 Everything else uses the saved defaults (fees, service mix, card fees, plans, fixed costs) and shows as small grey text "using defaults, change in Advanced".
 
 Results, big and plain, each with a tooltip:
+
 - **Jobs per month**
 - **Ad cost per job**
 - **We earn per job** (average fee)
