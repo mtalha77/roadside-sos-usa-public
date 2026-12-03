@@ -387,6 +387,23 @@ export function DispatchBoard({
                           setOpen(c.id);
                         }}
                       />
+                      {/* RSOS-119: a card that needs a person gets its one action, in words. */}
+                      {mounted && needsHand(c) ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          className="mt-1 w-full"
+                          onClick={() => {
+                            setFocused(c.id);
+                            setOpen(c.id);
+                          }}
+                        >
+                          {c.lane === "closing"
+                            ? labels["action.closing"]
+                            : labels["action.noQuotes"]}
+                        </Button>
+                      ) : null}
                     </li>
                   ))}
                   {list.length > SHOWN ? (

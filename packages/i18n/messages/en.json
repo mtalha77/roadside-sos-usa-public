@@ -162,6 +162,10 @@
         "en_route": "{provider} is on the way.",
         "on_site": "{provider} is with the customer.",
         "closing": "Stuck or late. Open it, check, and close or reassign."
+      },
+      "action": {
+        "noQuotes": "Call nearby providers",
+        "closing": "Check and close"
       }
     },
     "requests": {

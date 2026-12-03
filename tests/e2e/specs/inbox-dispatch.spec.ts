@@ -34,7 +34,7 @@ test.describe("inbox and manual dispatch", () => {
     const driver = `+1210555${rand(4).replace(/^./, "0")}`;
     await page.goto(new URL("/settings?tab=phones", appUrls.admin).toString());
     await page.getByRole("textbox", { name: "Number", exact: true }).fill(tracking);
-    await page.getByLabel("Source").selectOption("staging_test");
+    await page.getByLabel("Source", { exact: true }).selectOption("staging_test");
     await page.getByRole("button", { name: "Add number" }).click();
     await expect(
       page.getByText(`Added ${tracking}.`).or(page.getByText("That number is already tracked.")),

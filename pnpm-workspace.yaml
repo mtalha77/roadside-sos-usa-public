@@ -18,6 +18,9 @@ allowBuilds:
 overrides:
   # GHSA-c475-qrg2-pj4r (high) via @lhci/cli > proxy-agent > get-uri; FTP is never used.
   basic-ftp: 6.2.6
+  # GHSA-ghv9-86vm-4v8m (critical) via eslint > cross-spawn: command injection on Windows only;
+  # our CI and hosting run Linux, but the patch is a drop-in upgrade.
+  "cross-spawn@>=7.0.0 <7.1.0": 7.1.0
 
 # Advisories accepted by the owner (2026-11-17), each with its reason. Remove an entry when a
 # patched version ships.

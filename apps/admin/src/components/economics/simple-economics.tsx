@@ -53,10 +53,12 @@ export function SimpleEconomics({ cities }: { cities: City[] }) {
   ) => (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="flex items-center gap-0.5 text-sm font-medium">
-          {t(`inputs.${id}`)}
+        <span className="flex items-center gap-0.5">
+          <label htmlFor={id} className="text-sm font-medium">
+            {t(`inputs.${id}`)}
+          </label>
           {tip(help, t(`inputs.${id}`))}
-        </label>
+        </span>
         <span className="font-mono text-lg font-semibold tabular-nums">{shown}</span>
       </div>
       <input

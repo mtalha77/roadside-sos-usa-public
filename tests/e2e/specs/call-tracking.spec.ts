@@ -71,7 +71,7 @@ test.describe("Twilio voice webhooks", () => {
     await signInAsDemo(page, appUrls.admin!, "Owner");
     await page.goto(new URL("/settings?tab=phones", appUrls.admin).toString());
     await page.getByRole("textbox", { name: "Number", exact: true }).fill(trackingNumber);
-    await page.getByLabel("Source").selectOption("staging_test");
+    await page.getByLabel("Source", { exact: true }).selectOption("staging_test");
     await page.getByRole("button", { name: "Add number" }).click();
     // Only 100 fictional 555-01xx numbers exist, so earlier runs may have added this one already.
     await expect(

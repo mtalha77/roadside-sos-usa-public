@@ -29,6 +29,8 @@ const KEYS = [
   "status.en_route",
   "status.on_site",
   "status.closing",
+  "action.noQuotes",
+  "action.closing",
   "laneEmpty",
   "demo",
   "real",

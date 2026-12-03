@@ -40,8 +40,13 @@ test.describe("admin analytics", () => {
     await expectNoHorizontalScroll(page);
     await page.screenshot({ path: info.outputPath("analytics-real.png"), fullPage: true });
 
-    await page.getByRole("link", { name: "Model", exact: true }).click();
-    await expect(main.getByText("Model estimate", { exact: true }).first()).toBeVisible();
+    // A click right after load can race the page's first refresh: retry until the view switches.
+    await expect(async () => {
+      await page.getByRole("link", { name: "Model", exact: true }).click();
+      await expect(main.getByText("Model estimate", { exact: true }).first()).toBeVisible({
+        timeout: 5_000,
+      });
+    }).toPass({ timeout: 45_000 });
     await page.getByRole("link", { name: "Last 30 days" }).click();
     await expect(page.getByRole("link", { name: "Last 30 days" })).toHaveAttribute(
       "aria-current",

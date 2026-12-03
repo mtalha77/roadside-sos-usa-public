@@ -162,6 +162,10 @@
         "en_route": "{provider} va en camino.",
         "on_site": "{provider} está con el cliente.",
         "closing": "Atascada o tarde. Ábrela, revisa y ciérrala o reasígnala."
+      },
+      "action": {
+        "noQuotes": "Llamar a proveedores cercanos",
+        "closing": "Revisar y cerrar"
       }
     },
     "requests": {
