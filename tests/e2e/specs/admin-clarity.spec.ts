@@ -58,7 +58,10 @@ test.describe("admin clarity", () => {
     const verdict = page.getByTestId("verdict");
     await expect(verdict).toContainText(/At these numbers .+ a month before team costs\./);
     const before = await verdict.innerText();
-    await page.getByRole("slider", { name: "Cost per click", exact: true }).fill("20");
+    // WebKit ignores fill() on range inputs, so move the slider with the keyboard.
+    const cpc = page.getByRole("slider", { name: "Cost per click", exact: true });
+    await cpc.focus();
+    await page.keyboard.press("End");
     await expect(verdict).not.toHaveText(before);
     await expect(page.getByRole("link", { name: "Advanced" })).toBeVisible();
     await expectNoA11yViolations(page);
