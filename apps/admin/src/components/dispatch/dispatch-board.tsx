@@ -9,7 +9,10 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import type { Board, BoardCard } from "@/lib/board";
 import { ageTone, formatAge, LANES, type Lane } from "@/lib/board-time";
 import { PageTourButton } from "@/components/tours/admin-tours";
+import { Help, PageIntro } from "@/components/help/help";
 import { BoardCardView } from "./board-card";
+
+const EXPLAINER = "rsos_board_explainer_hidden";
 
 const POLL_MS = 2000;
 const SHOWN = 80;
@@ -48,6 +51,18 @@ export function DispatchBoard({
   const [focused, setFocused] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
+  const explainerHidden = useSyncExternalStore(
+    noop,
+    () => {
+      try {
+        return localStorage.getItem(EXPLAINER) === "1";
+      } catch {
+        return false;
+      }
+    },
+    () => true,
+  );
+  const [dismissed, setDismissed] = useState(false);
   const mounted = useSyncExternalStore(
     noop,
     () => true,
@@ -255,7 +270,30 @@ export function DispatchBoard({
         </div>
         <PageTourButton tour="admin.page.dispatch" label={labels.pageTour!} />
       </header>
-      <p role="status" className="-mt-2 text-sm text-muted-foreground">
+      <div className="-mt-2">
+        <PageIntro page="dispatch" />
+      </div>
+      {explainerHidden || dismissed ? null : (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-info-subtle/40 px-4 py-2 text-sm">
+          <p className="flex-1">{labels.explainer}</p>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setDismissed(true);
+              try {
+                localStorage.setItem(EXPLAINER, "1");
+              } catch {
+                /* storage unavailable */
+              }
+            }}
+          >
+            {labels.dismiss}
+          </Button>
+        </div>
+      )}
+      <p role="status" className="text-sm text-muted-foreground">
         {error
           ? labels.error
           : `${labels.live} · ${labels.count?.replace("{count}", String(cards.length))} · ${labels.keys}`}
@@ -266,8 +304,9 @@ export function DispatchBoard({
           data-tour="board-map"
           className="rounded-2xl border bg-card p-3"
         >
-          <h2 id="map-h" className="sr-only">
+          <h2 id="map-h" className="mb-1 flex items-center gap-0.5 text-sm font-semibold">
             {labels.map}
+            <Help id="lane.legend" term={labels.legend} />
           </h2>
           <LiteMap
             label={`${labels.map} · ${markets[market] ?? market}`}
@@ -320,7 +359,10 @@ export function DispatchBoard({
                 id={`lane-${lane}`}
                 className="flex items-center justify-between px-2 pt-1 text-sm font-semibold"
               >
-                {labels[`lanes.${lane}`]}
+                <span className="flex items-center gap-0.5">
+                  {labels[`lanes.${lane}`]}
+                  <Help id={`lane.${lane}`} term={labels[`lanes.${lane}`]} />
+                </span>
                 <span className="tabular-nums text-muted-foreground">{list.length}</span>
               </h2>
               {list.length === 0 ? (
@@ -345,6 +387,23 @@ export function DispatchBoard({
                           setOpen(c.id);
                         }}
                       />
+                      {/* RSOS-119: a card that needs a person gets its one action, in words. */}
+                      {mounted && needsHand(c) ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          className="mt-1 w-full"
+                          onClick={() => {
+                            setFocused(c.id);
+                            setOpen(c.id);
+                          }}
+                        >
+                          {c.lane === "closing"
+                            ? labels["action.closing"]
+                            : labels["action.noQuotes"]}
+                        </Button>
+                      ) : null}
                     </li>
                   ))}
                   {list.length > SHOWN ? (

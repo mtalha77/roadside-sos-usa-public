@@ -5,6 +5,7 @@ import { Button } from "@rsos/ui/button";
 import { inputClass } from "@rsos/ui/input";
 import { useId, useState } from "react";
 import { approveApplicationAction } from "@/lib/application-actions";
+import { HelpTh } from "@/components/help/help-th";
 
 /** Cards shown per lane on the board; the table view lists every lead. */
 const LANE_LIMIT = 25;
@@ -209,9 +210,9 @@ export function Pipeline({
             <thead className="border-b text-left text-muted-foreground">
               <tr>
                 {["company", "contact", "market", "trucks", "source", "stage"].map((k) => (
-                  <th key={k} scope="col" className="px-4 py-3 font-medium">
+                  <HelpTh key={k} help={`col.${k}`} className="px-4 py-3 font-medium">
                     {l[k]}
-                  </th>
+                  </HelpTh>
                 ))}
               </tr>
             </thead>

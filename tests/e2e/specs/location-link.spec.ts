@@ -33,7 +33,7 @@ test.describe("location link", () => {
     const driver = fake555();
     await page.goto(new URL("/settings?tab=phones", appUrls.admin).toString());
     await page.getByRole("textbox", { name: "Number", exact: true }).fill(tracking);
-    await page.getByLabel("Source").selectOption("staging_test");
+    await page.locator("select[name=source]").selectOption("staging_test");
     await page.getByRole("button", { name: "Add number" }).click();
     await expect(
       page.getByText(`Added ${tracking}.`).or(page.getByText("That number is already tracked.")),

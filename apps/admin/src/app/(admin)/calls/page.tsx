@@ -6,6 +6,7 @@ import { CallsTable } from "@/components/calls/calls-table";
 import { AutoRefresh } from "@/components/today/auto-refresh";
 import { getAdminContext } from "@/lib/admin";
 import { CALL_OUTCOMES, listCalls, OutcomeFilter } from "@/lib/calls";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -77,7 +78,7 @@ export default async function CallsPage({
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("lead")}</p>
+          <PageIntro page="calls" />
         </div>
         <Link
           href="/intake"

@@ -8,13 +8,18 @@ export type StatCardProps = {
   /** Change vs. the previous period, e.g. "+12%". */
   change?: { value: string; direction: "up" | "down"; good: boolean };
   hint?: ReactNode;
+  /** An explanation next to the label (for example a HelpTip). */
+  help?: ReactNode;
   className?: string;
 };
 
-export function StatCard({ label, value, change, hint, className }: StatCardProps) {
+export function StatCard({ label, value, change, hint, help, className }: StatCardProps) {
   return (
     <div className={cn("flex flex-col gap-2 rounded-2xl border bg-card p-5 shadow-sm", className)}>
-      <p className="text-sm font-medium text-muted-foreground">{label}</p>
+      <p className="flex items-center gap-0.5 text-sm font-medium text-muted-foreground">
+        {label}
+        {help}
+      </p>
       <p className="text-3xl font-semibold tabular-nums">{value}</p>
       {change ? (
         <p

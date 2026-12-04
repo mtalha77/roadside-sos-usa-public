@@ -5,8 +5,11 @@ import { Dialog, DialogContent } from "@rsos/ui/dialog";
 import { SidePanel, SidePanelContent } from "@rsos/ui/side-panel";
 import { TOUR_EVENT } from "@rsos/ui/tour-runner";
 import { ThemeToggle } from "@rsos/ui/theme-toggle";
+import { Tooltip, TooltipProvider } from "@rsos/ui/tooltip";
+import { helpText } from "@rsos/config/help-text";
 import {
   Activity,
+  BookOpen,
   BarChart3,
   BadgeCheck,
   Calculator,
@@ -81,6 +84,17 @@ type Section = {
   shortcut: string;
 };
 const FOLDED = "rsos_nav_folded";
+/** The collapsed sidebar is remembered per user (RSOS-119). */
+const COLLAPSED_EVENT = "rsos_nav_collapsed";
+const collapsedKey = (user: string) => `rsos_nav_collapsed:${user}`;
+const subscribeCollapsed = (cb: () => void) => {
+  window.addEventListener(COLLAPSED_EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(COLLAPSED_EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
+};
 const subscribeFolded = (cb: () => void) => {
   window.addEventListener(FOLDED, cb);
   window.addEventListener("storage", cb);
@@ -104,6 +118,7 @@ const readFolded = () => {
  * name), "g then letter" shortcuts and a "?" cheat sheet. Light and dark.
  */
 export function AdminShell({
+  userId,
   sections,
   groups,
   markets,
@@ -113,6 +128,8 @@ export function AdminShell({
   identity,
   children,
 }: {
+  /** The signed-in user (the collapsed sidebar is remembered per user). */
+  userId: string;
   /** "Dispatcher · San Antonio, Houston": the role and market scope (RSOS-102). */
   identity: string;
   sections: Section[];
@@ -126,7 +143,26 @@ export function AdminShell({
 }) {
   const path = usePathname();
   const router = useRouter();
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed =
+    useSyncExternalStore(
+      subscribeCollapsed,
+      () => {
+        try {
+          return localStorage.getItem(collapsedKey(userId)) ?? "0";
+        } catch {
+          return "0";
+        }
+      },
+      () => "0",
+    ) === "1";
+  const setCollapsed = (next: boolean) => {
+    try {
+      localStorage.setItem(collapsedKey(userId), next ? "1" : "0");
+    } catch {
+      /* storage unavailable */
+    }
+    window.dispatchEvent(new Event(COLLAPSED_EVENT));
+  };
   const [palette, setPalette] = useState(false);
   const [help, setHelp] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -281,16 +317,26 @@ export function AdminShell({
                 const Icon = ICONS[s.key];
                 return (
                   <li key={s.href}>
-                    <Link
-                      href={s.href}
-                      data-tour={where === "side" ? `nav-${s.key}` : undefined}
-                      className={item}
-                      onClick={where === "menu" ? () => setMenu(false) : undefined}
-                      aria-current={current(s.href) ? "page" : undefined}
+                    {/* RSOS-119: every item explains itself on hover and focus (label + help). */}
+                    <Tooltip
+                      content={
+                        <>
+                          <span className="font-semibold">{s.label}</span>
+                          {helpText(`nav.${s.key}`) ? `: ${helpText(`nav.${s.key}`)}` : null}
+                        </>
+                      }
                     >
-                      <Icon aria-hidden="true" className="size-5 shrink-0" />
-                      <span className={slim ? "sr-only" : undefined}>{s.label}</span>
-                    </Link>
+                      <Link
+                        href={s.href}
+                        data-tour={where === "side" ? `nav-${s.key}` : undefined}
+                        className={`${item} ${slim ? "justify-center px-0" : ""}`}
+                        onClick={where === "menu" ? () => setMenu(false) : undefined}
+                        aria-current={current(s.href) ? "page" : undefined}
+                      >
+                        <Icon aria-hidden="true" className="size-5 shrink-0" />
+                        <span className={slim ? "sr-only" : "truncate"}>{s.label}</span>
+                      </Link>
+                    </Tooltip>
                   </li>
                 );
               })}
@@ -301,113 +347,159 @@ export function AdminShell({
     </div>
   );
   return (
-    <div className="flex min-h-dvh">
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-      >
-        {labels.skip}
-      </a>
-      <nav
-        aria-label={labels.nav}
-        className={`sticky top-0 hidden h-dvh shrink-0 flex-col gap-1 border-r bg-card p-3 md:flex ${collapsed ? "w-[4.5rem]" : "w-60"}`}
-      >
-        {navGroups(collapsed, "side")}
-        <div className="flex flex-col gap-1 border-t pt-2">
-          {footer}
-          <button
-            type="button"
-            className={item}
-            aria-expanded={!collapsed}
-            onClick={() => setCollapsed((c) => !c)}
-          >
+    <TooltipProvider delayDuration={300}>
+      <div className="flex min-h-dvh">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          {labels.skip}
+        </a>
+        <nav
+          aria-label={labels.nav}
+          data-collapsed={collapsed ? "true" : "false"}
+          className={`sticky top-0 hidden h-dvh shrink-0 flex-col gap-1 overflow-x-hidden border-r bg-card p-3 lg:flex ${collapsed ? "w-[4.5rem]" : "w-60"}`}
+        >
+          {navGroups(collapsed, "side")}
+          <div className="flex flex-col gap-1 border-t pt-2">
             {collapsed ? (
-              <ChevronsRight aria-hidden="true" className="size-5 shrink-0" />
+              <>
+                {/* Collapsed: icons only. The name and role become an avatar with a tooltip. */}
+                <Tooltip content={identity}>
+                  <Link
+                    href="/account"
+                    aria-label={`${labels.account}: ${identity}`}
+                    className={`${item} justify-center px-0`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid size-8 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
+                    >
+                      {initials(identity)}
+                    </span>
+                  </Link>
+                </Tooltip>
+                <Tooltip content={labels.glossary}>
+                  <Link
+                    href="/glossary"
+                    aria-label={labels.glossary}
+                    className={`${item} justify-center px-0`}
+                  >
+                    <BookOpen aria-hidden="true" className="size-5 shrink-0" />
+                  </Link>
+                </Tooltip>
+              </>
             ) : (
-              <ChevronsLeft aria-hidden="true" className="size-5 shrink-0" />
+              footer
             )}
-            <span className={collapsed ? "sr-only" : undefined}>{labels.collapse}</span>
-          </button>
+            <button
+              type="button"
+              className={`${item} ${collapsed ? "justify-center px-0" : ""}`}
+              aria-expanded={!collapsed}
+              aria-label={collapsed ? labels.expand : undefined}
+              onClick={() => setCollapsed(!collapsed)}
+            >
+              {collapsed ? (
+                <ChevronsRight aria-hidden="true" className="size-5 shrink-0" />
+              ) : (
+                <ChevronsLeft aria-hidden="true" className="size-5 shrink-0" />
+              )}
+              {collapsed ? null : <span>{labels.collapse}</span>}
+            </button>
+          </div>
+        </nav>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center gap-2 border-b bg-background/95 px-4 py-2 backdrop-blur">
+            <MarketSwitcher markets={markets} selected={selected} labels={labels} />
+            <button
+              type="button"
+              data-tour="search"
+              onClick={() => setPalette(true)}
+              className="flex min-h-12 flex-1 items-center gap-2 rounded-lg border px-3 text-sm text-muted-foreground hover:bg-accent sm:max-w-sm"
+            >
+              <Search aria-hidden="true" className="size-4" />
+              {labels.search}
+              <kbd className="ml-auto rounded border px-1.5 text-xs">{PALETTE_KEYS}</kbd>
+            </button>
+            <Link
+              href="/account"
+              className="hidden min-h-12 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-accent lg:flex"
+            >
+              {identity}
+            </Link>
+            <span data-theme-toggle-wrap>
+              <ThemeToggle label={labels.toggleTheme!} />
+            </span>
+            <button
+              type="button"
+              data-tour="menu"
+              onClick={() => setMenu(true)}
+              className="order-first flex min-h-12 items-center gap-2 rounded-lg border px-3 text-sm font-medium hover:bg-accent lg:hidden"
+            >
+              <Menu aria-hidden="true" className="size-5" />
+              {labels.menu}
+            </button>
+          </header>
+          <div className="min-w-0 flex-1">{children}</div>
         </div>
-      </nav>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center gap-2 border-b bg-background/95 px-4 py-2 backdrop-blur">
-          <MarketSwitcher markets={markets} selected={selected} labels={labels} />
-          <button
-            type="button"
-            data-tour="search"
-            onClick={() => setPalette(true)}
-            className="flex min-h-12 flex-1 items-center gap-2 rounded-lg border px-3 text-sm text-muted-foreground hover:bg-accent sm:max-w-sm"
-          >
-            <Search aria-hidden="true" className="size-4" />
-            {labels.search}
-            <kbd className="ml-auto rounded border px-1.5 text-xs">{PALETTE_KEYS}</kbd>
-          </button>
-          <Link
-            href="/account"
-            className="hidden min-h-12 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-accent lg:flex"
-          >
-            {identity}
-          </Link>
-          <span data-theme-toggle-wrap>
-            <ThemeToggle label={labels.toggleTheme!} />
-          </span>
-          <button
-            type="button"
-            data-tour="menu"
-            onClick={() => setMenu(true)}
-            className="order-first flex min-h-12 items-center gap-2 rounded-lg border px-3 text-sm font-medium hover:bg-accent md:hidden"
-          >
-            <Menu aria-hidden="true" className="size-5" />
-            {labels.menu}
-          </button>
-        </header>
-        <div className="min-w-0 flex-1">{children}</div>
+        <SidePanel open={menu} onOpenChange={setMenu}>
+          <SidePanelContent title={labels.navMobile} closeLabel={labels.close!}>
+            <nav aria-label={labels.navMobile} className="flex flex-col gap-1">
+              {navGroups(false, "menu")}
+              <div className="mt-2 flex flex-col gap-1 border-t pt-2">{footer}</div>
+            </nav>
+          </SidePanelContent>
+        </SidePanel>
+        {palette ? (
+          <CommandPalette
+            open={palette}
+            onOpenChange={(o) => {
+              setPalette(o);
+              if (!o) setQuery("");
+            }}
+            actions={actions}
+            label={labels.palette}
+            placeholder={labels.paletteHint}
+            emptyText={labels.empty}
+            onQueryChange={setQuery}
+          />
+        ) : null}
+        <Dialog open={help} onOpenChange={setHelp}>
+          <DialogContent title={labels.shortcuts} closeLabel={labels.close}>
+            <Link
+              href="/glossary"
+              onClick={() => setHelp(false)}
+              className="mb-3 inline-flex min-h-12 items-center gap-2 rounded-lg border px-3 text-sm font-medium hover:bg-accent"
+            >
+              <BookOpen aria-hidden="true" className="size-4" />
+              {labels.glossary}
+            </Link>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+              <dt>
+                <kbd className="rounded border px-1.5">{PALETTE_KEYS}</kbd>
+              </dt>
+              <dd>{labels.palette}</dd>
+              <dt>
+                <kbd className="rounded border px-1.5">{HELP_KEY}</kbd>
+              </dt>
+              <dd>{labels.shortcuts}</dd>
+              {sections.map((s) => (
+                <div key={s.href} className="contents">
+                  <dt>
+                    <kbd className="rounded border px-1.5">{s.shortcut}</kbd>
+                  </dt>
+                  <dd>{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </DialogContent>
+        </Dialog>
       </div>
-      <SidePanel open={menu} onOpenChange={setMenu}>
-        <SidePanelContent title={labels.navMobile} closeLabel={labels.close!}>
-          <nav aria-label={labels.navMobile} className="flex flex-col gap-1">
-            {navGroups(false, "menu")}
-            <div className="mt-2 flex flex-col gap-1 border-t pt-2">{footer}</div>
-          </nav>
-        </SidePanelContent>
-      </SidePanel>
-      {palette ? (
-        <CommandPalette
-          open={palette}
-          onOpenChange={(o) => {
-            setPalette(o);
-            if (!o) setQuery("");
-          }}
-          actions={actions}
-          label={labels.palette}
-          placeholder={labels.paletteHint}
-          emptyText={labels.empty}
-          onQueryChange={setQuery}
-        />
-      ) : null}
-      <Dialog open={help} onOpenChange={setHelp}>
-        <DialogContent title={labels.shortcuts} closeLabel={labels.close}>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
-            <dt>
-              <kbd className="rounded border px-1.5">{PALETTE_KEYS}</kbd>
-            </dt>
-            <dd>{labels.palette}</dd>
-            <dt>
-              <kbd className="rounded border px-1.5">{HELP_KEY}</kbd>
-            </dt>
-            <dd>{labels.shortcuts}</dd>
-            {sections.map((s) => (
-              <div key={s.href} className="contents">
-                <dt>
-                  <kbd className="rounded border px-1.5">{s.shortcut}</kbd>
-                </dt>
-                <dd>{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </DialogContent>
-      </Dialog>
-    </div>
+    </TooltipProvider>
   );
+}
+
+/** "Dispatcher · Houston" to "D": the avatar letter for the collapsed sidebar. */
+function initials(identity: string): string {
+  return (identity.trim()[0] ?? "?").toUpperCase();
 }

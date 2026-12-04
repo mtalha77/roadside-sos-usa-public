@@ -8,6 +8,8 @@ import { EconomicsForm } from "@/components/economics/economics-form";
 import { getAdminContext } from "@/lib/admin";
 import { getModelHistory, getModels, modelTable } from "@/lib/economics";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
+import { SimpleEconomics } from "@/components/economics/simple-economics";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +53,7 @@ const FORM_KEYS = [
 export default async function EconomicsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ shared?: string }>;
+  searchParams: Promise<{ shared?: string; view?: string }>;
 }) {
   const [t, locale, ctx, sp] = await Promise.all([
     getTranslations("admin.economics"),
@@ -73,6 +75,17 @@ export default async function EconomicsPage({
   const count = (n: number | null) =>
     n === null ? "–" : formatNumber(Math.round(n), l, { maximumFractionDigits: 0 });
   const editable = ctx.role === "super_admin" || ctx.role === "ops_manager";
+  // RSOS-119: Simple by default; the full model is "Advanced" (Owner only).
+  const isOwner = ctx.role === "super_admin";
+  const advanced = isOwner && sp.view === "advanced";
+  const cities = models
+    .filter((m) => m.inputs.base)
+    .map((m) => ({
+      id: m.id,
+      name: m.name,
+      inputs: m.inputs.base!,
+      subscriptions: m.realSubscriptions,
+    }));
   const cols: [keyof EconomicsResult, (v: number | null) => string][] = [
     ["clicks", count],
     ["requests", count],
@@ -97,24 +110,47 @@ export default async function EconomicsPage({
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <PageIntro page="economics" />
           <p className="text-sm text-muted-foreground">{t("lead")}</p>
         </div>
-        <Link
-          href={shared ? "/economics" : "/economics?shared=1"}
-          data-on={shared}
-          className="inline-flex min-h-12 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-accent data-[on=true]:border-primary data-[on=true]:bg-primary/10"
-        >
-          {shared ? (
-            <CheckSquare aria-hidden="true" className="size-5" />
-          ) : (
-            <Square aria-hidden="true" className="size-5" />
-          )}
-          {t("shared")}
-          <span className="sr-only">{shared ? t("sharedStateOn") : t("sharedStateOff")}</span>
-        </Link>
+        {advanced ? (
+          <Link
+            href={shared ? "/economics?view=advanced" : "/economics?view=advanced&shared=1"}
+            data-on={shared}
+            className="inline-flex min-h-12 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-accent data-[on=true]:border-primary data-[on=true]:bg-primary/10"
+          >
+            {shared ? (
+              <CheckSquare aria-hidden="true" className="size-5" />
+            ) : (
+              <Square aria-hidden="true" className="size-5" />
+            )}
+            {t("shared")}
+            <span className="sr-only">{shared ? t("sharedStateOn") : t("sharedStateOff")}</span>
+          </Link>
+        ) : null}
       </header>
 
-      {models.length === 0 ? (
+      {isOwner ? (
+        <nav aria-label={t("viewLabel")} className="flex gap-2">
+          <Link
+            href="/economics"
+            aria-current={advanced ? undefined : "page"}
+            className="inline-flex min-h-12 items-center rounded-lg border px-4 text-sm font-medium aria-[current=page]:border-primary aria-[current=page]:bg-primary/10"
+          >
+            {t("simple.tab")}
+          </Link>
+          <Link
+            href="/economics?view=advanced"
+            aria-current={advanced ? "page" : undefined}
+            className="inline-flex min-h-12 items-center rounded-lg border px-4 text-sm font-medium aria-[current=page]:border-primary aria-[current=page]:bg-primary/10"
+          >
+            {t("advanced")}
+          </Link>
+        </nav>
+      ) : null}
+      {!advanced ? (
+        <SimpleEconomics cities={cities} />
+      ) : models.length === 0 ? (
         <EmptyState title={t("emptyTitle")} description={t("empty")} />
       ) : (
         <section aria-labelledby="res-h" className="flex flex-col gap-2">
@@ -125,16 +161,16 @@ export default async function EconomicsPage({
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-muted/80 text-left text-muted-foreground">
                 <tr className="h-9">
-                  <th scope="col" className="px-3 font-medium">
+                  <HelpTh help="col.market" className="px-3 font-medium">
                     {t("market")}
-                  </th>
-                  <th scope="col" className="px-3 font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.scenario" className="px-3 font-medium">
                     {t("scenario")}
-                  </th>
+                  </HelpTh>
                   {cols.map(([k]) => (
-                    <th key={k} scope="col" className="px-3 text-right font-medium">
+                    <HelpTh help={`col.${k}`} key={k} className="px-3 text-right font-medium">
                       {t(`cols.${k}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>
@@ -185,7 +221,7 @@ export default async function EconomicsPage({
         </section>
       )}
 
-      {editable
+      {editable && advanced
         ? models.map((m) => (
             <section
               key={m.id}
@@ -220,7 +256,7 @@ export default async function EconomicsPage({
           ))
         : null}
 
-      {history.length ? (
+      {advanced && history.length ? (
         <section aria-labelledby="h-h" className="flex flex-col gap-2">
           <h2 id="h-h" className="text-lg font-semibold">
             {t("history")}

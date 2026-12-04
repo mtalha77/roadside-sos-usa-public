@@ -74,7 +74,9 @@
         "business": "Negocio",
         "system": "Sistema"
       },
-      "menu": "Menú"
+      "menu": "Menú",
+      "glossary": "Glosario",
+      "expand": "Expandir el menú"
     },
     "demoControls": {
       "title": "Controles de demo",
@@ -103,11 +105,11 @@
       "online": "en línea",
       "lanes": {
         "new": "Nuevas",
-        "quoting": "Cotizando",
-        "picked": "Elegidas",
+        "quoting": "Recibiendo precios",
+        "picked": "Reservadas",
         "en_route": "En camino",
         "on_site": "En el lugar",
-        "closing": "Por cerrar"
+        "closing": "Necesitan ayuda"
       },
       "demo": "Demo",
       "real": "Real",
@@ -149,7 +151,22 @@
       "moreActions": "Más",
       "sourceWebsite": "Sitio web",
       "sourceCall": "Llamada",
-      "instant": "Instantánea ≤ ${price}"
+      "instant": "Instantánea ≤ ${price}",
+      "explainer": "Las solicitudes avanzan de izquierda a derecha: Nueva → Precios → Reservada → En camino → En el lugar → Terminada. La mayoría avanza sola. Interviene solo en las tarjetas marcadas Necesitan ayuda.",
+      "dismiss": "Entendido",
+      "legend": "marcadores del mapa",
+      "status": {
+        "noQuotes": "Sin precios aún, {min} min. ¿Llamar a proveedores cercanos?",
+        "quoting": "{count} precios recibidos. Esperando que el cliente elija.",
+        "picked": "Reservada con {provider}. Debería salir pronto.",
+        "en_route": "{provider} va en camino.",
+        "on_site": "{provider} está con el cliente.",
+        "closing": "Atascada o tarde. Ábrela, revisa y ciérrala o reasígnala."
+      },
+      "action": {
+        "noQuotes": "Llamar a proveedores cercanos",
+        "closing": "Revisar y cerrar"
+      }
     },
     "requests": {
       "title": "Solicitudes",
@@ -1472,7 +1489,34 @@
         "bookingFeeShare": "Reservas que lo pagan"
       },
       "sharedStateOn": ": activado",
-      "sharedStateOff": ": desactivado"
+      "sharedStateOff": ": desactivado",
+      "viewLabel": "Vista de economía",
+      "advanced": "Avanzado",
+      "simple": {
+        "tab": "Simple",
+        "title": "Calculadora simple",
+        "none": "Ninguna ciudad tiene un modelo guardado. El Dueño puede agregarlo en Avanzado.",
+        "city": "Ciudad",
+        "never": "Nunca con estos números",
+        "verdictGain": "Con estos números {city} gana alrededor de {amount} al mes antes de costos de equipo.",
+        "verdictLoss": "Con estos números {city} pierde alrededor de {amount} al mes antes de costos de equipo.",
+        "defaults": "Usando valores guardados para tarifas, mezcla de servicios, comisiones de tarjeta, planes y costos fijos (modelo guardado: {saved} trabajos por 100 clics). Cámbialos en Avanzado.",
+        "breakEvenLine": "Necesitas unos {jobs} trabajos al mes para cubrir los costos fijos.",
+        "breakEvenNever": "Con estos números cada trabajo pierde dinero, así que más trabajos no cubren los costos fijos.",
+        "inputs": {
+          "budget": "Presupuesto mensual de anuncios",
+          "cpc": "Costo por clic",
+          "jobsPer100": "Trabajos por 100 clics"
+        },
+        "results": {
+          "jobs": "Trabajos por mes",
+          "adCostPerJob": "Costo de anuncios por trabajo",
+          "earnPerJob": "Ganamos por trabajo",
+          "profitPerJob": "Ganancia por trabajo",
+          "monthlyProfit": "Ganancia mensual",
+          "breakEven": "Trabajos para cubrir costos"
+        }
+      }
     },
     "today": {
       "lead": "Lo que necesita a una persona ahora y cómo va el día en tus mercados.",
@@ -2229,6 +2273,12 @@
         "net": "Cargos netos",
         "rate": "Porcentaje que pagó"
       }
+    },
+    "help": {
+      "about": "Acerca de {term}"
+    },
+    "glossary": {
+      "title": "Glosario"
     }
   },
   "emails": {

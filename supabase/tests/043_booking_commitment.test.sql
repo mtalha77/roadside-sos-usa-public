@@ -54,6 +54,10 @@ insert into public.providers (id, name, status, market_ids, is_demo, dispatch_ph
 insert into public.provider_wallets (provider_id, balance_cents) values
   ('00000000-0000-4000-8000-0000000117b1', 50000), ('00000000-0000-4000-8000-0000000117b2', 50000)
 on conflict (provider_id) do update set balance_cents = 50000;
+-- Projects with a signup bonus give new providers credit, which is used first: zero it so the
+-- paid balance shows the reserve and the release.
+update public.bonus_grants set remaining_cents = 0
+ where provider_id in ('00000000-0000-4000-8000-0000000117b1', '00000000-0000-4000-8000-0000000117b2');
 
 insert into public.requests (id, short_code, market_id, service_id, market_service_id, platform_fee_cents, status,
                              driver_name, driver_phone, pickup_point, pickup_address, status_token)

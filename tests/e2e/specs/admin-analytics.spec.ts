@@ -40,8 +40,13 @@ test.describe("admin analytics", () => {
     await expectNoHorizontalScroll(page);
     await page.screenshot({ path: info.outputPath("analytics-real.png"), fullPage: true });
 
-    await page.getByRole("link", { name: "Model", exact: true }).click();
-    await expect(main.getByText("Model estimate", { exact: true }).first()).toBeVisible();
+    // A click right after load can race the page's first refresh: retry until the view switches.
+    await expect(async () => {
+      await page.getByRole("link", { name: "Model", exact: true }).click();
+      await expect(main.getByText("Model estimate", { exact: true }).first()).toBeVisible({
+        timeout: 5_000,
+      });
+    }).toPass({ timeout: 45_000 });
     await page.getByRole("link", { name: "Last 30 days" }).click();
     await expect(page.getByRole("link", { name: "Last 30 days" })).toHaveAttribute(
       "aria-current",
@@ -63,7 +68,7 @@ test.describe("admin analytics", () => {
     test.skip(info.project.name !== "desktop-chrome", "One browser edits the shared model");
     test.setTimeout(120_000);
     await signInAsDemo(page, base!, "Owner");
-    await page.goto(url("/economics"));
+    await page.goto(url("/economics?view=advanced"));
     await expect(page.getByRole("heading", { name: "Economics model", level: 1 })).toBeVisible();
     await expectNoA11yViolations(page);
     const form = page.locator("details[open] form").first();
@@ -82,13 +87,13 @@ test.describe("admin analytics", () => {
     };
     const before = await modelCost();
     try {
-      await page.goto(url("/economics"));
+      await page.goto(url("/economics?view=advanced"));
       await cpc.fill(String(Number(original) * 2));
       await form.getByRole("button", { name: "Save" }).click();
       await expect(form.getByText(/^Saved\./)).toBeVisible();
       expect(await modelCost()).not.toBe(before);
     } finally {
-      await page.goto(url("/economics"));
+      await page.goto(url("/economics?view=advanced"));
       await cpc.fill(original);
       await form.getByRole("button", { name: "Save" }).click();
       await expect(form.getByText(/^Saved\./)).toBeVisible();

@@ -11,6 +11,7 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { InviteForm, MemberForm } from "@/components/team/team-forms";
 import { getAdminContext } from "@/lib/admin";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +56,7 @@ export default async function TeamPage() {
     <main id="main" className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8">
       <header>
         <h1 className="text-3xl font-semibold">{t("title")}</h1>
+        <PageIntro page="team" />
         <p className="text-muted-foreground">{t("intro")}</p>
       </header>
 

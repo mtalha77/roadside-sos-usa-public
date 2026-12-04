@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import type { MetricData } from "@/lib/booking-metrics";
 import { DropTable, GroupTable, Panel, SpeedValue, StepList } from "./booking-panels";
+import { HelpTh } from "@/components/help/help-th";
 
 const BY = ["market", "source", "service", "device"] as const;
 export type FunnelBy = (typeof BY)[number];
@@ -163,15 +164,15 @@ export async function BookingSpeed({
               </caption>
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
-                  <th scope="col" className="py-1.5 font-medium">
+                  <HelpTh help="col.group" className="py-1.5 font-medium">
                     {t("group")}
-                  </th>
-                  <th scope="col" className="py-1.5 text-right font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.landingToSubmit" className="py-1.5 text-right font-medium">
                     {t("landingToSubmit")}
-                  </th>
-                  <th scope="col" className="py-1.5 text-right font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.submitToBooked" className="py-1.5 text-right font-medium">
                     {t("submitToBooked")}
-                  </th>
+                  </HelpTh>
                 </tr>
               </thead>
               <tbody className="divide-y">

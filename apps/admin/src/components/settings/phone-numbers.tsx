@@ -6,6 +6,7 @@ import { getAdminContext } from "@/lib/admin";
 import { setNumberActiveAction } from "@/lib/phone-actions";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { AddNumberForm, SyncNumbersButton } from "./phone-number-forms";
+import { HelpTh } from "@/components/help/help-th";
 
 const card = "rounded-2xl border bg-card p-4 sm:p-5";
 
@@ -43,21 +44,21 @@ export async function PhoneNumbers() {
             <table className="w-full min-w-[36rem] text-sm">
               <thead>
                 <tr className="border-b text-left">
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  <HelpTh help="col.number" className="py-2 pr-3 font-medium">
                     {t("number")}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.market" className="py-2 pr-3 font-medium">
                     {t("market")}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.source" className="py-2 pr-3 font-medium">
                     {t("source")}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.status" className="py-2 pr-3 font-medium">
                     {t("status")}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  </HelpTh>
+                  <HelpTh help="col.actions" className="py-2 pr-3 font-medium">
                     <span className="sr-only">{t("actions")}</span>
-                  </th>
+                  </HelpTh>
                 </tr>
               </thead>
               <tbody className="divide-y">

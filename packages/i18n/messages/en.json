@@ -74,7 +74,9 @@
         "business": "Business",
         "system": "System"
       },
-      "menu": "Menu"
+      "menu": "Menu",
+      "glossary": "Glossary",
+      "expand": "Expand the menu"
     },
     "demoControls": {
       "title": "Demo controls",
@@ -103,11 +105,11 @@
       "online": "online",
       "lanes": {
         "new": "New",
-        "quoting": "Quoting",
-        "picked": "Picked",
+        "quoting": "Getting quotes",
+        "picked": "Booked",
         "en_route": "On the way",
         "on_site": "On site",
-        "closing": "Needs closing"
+        "closing": "Needs help"
       },
       "demo": "Demo",
       "real": "Real",
@@ -149,7 +151,22 @@
       "moreActions": "More",
       "sourceWebsite": "Website",
       "sourceCall": "Call",
-      "instant": "Instant ≤ ${price}"
+      "instant": "Instant ≤ ${price}",
+      "explainer": "Requests move left to right: New → Quoting → Booked → On the way → On site → Done. Most move by themselves. Step in only on cards marked Needs help.",
+      "dismiss": "Got it",
+      "legend": "map pins",
+      "status": {
+        "noQuotes": "No quotes yet, {min} min. Call nearby providers?",
+        "quoting": "{count} quotes in. Waiting for the customer to pick.",
+        "picked": "Booked with {provider}. They should leave soon.",
+        "en_route": "{provider} is on the way.",
+        "on_site": "{provider} is with the customer.",
+        "closing": "Stuck or late. Open it, check, and close or reassign."
+      },
+      "action": {
+        "noQuotes": "Call nearby providers",
+        "closing": "Check and close"
+      }
     },
     "requests": {
       "title": "Requests",
@@ -1472,7 +1489,34 @@
         "bookingFeeShare": "Bookings that pay it"
       },
       "sharedStateOn": ": on",
-      "sharedStateOff": ": off"
+      "sharedStateOff": ": off",
+      "viewLabel": "Economics view",
+      "advanced": "Advanced",
+      "simple": {
+        "tab": "Simple",
+        "title": "Simple calculator",
+        "none": "No city has a saved model yet. The Owner can add one under Advanced.",
+        "city": "City",
+        "never": "Never at these numbers",
+        "verdictGain": "At these numbers {city} makes about {amount} a month before team costs.",
+        "verdictLoss": "At these numbers {city} loses about {amount} a month before team costs.",
+        "defaults": "Using defaults for fees, service mix, card fees, plans and fixed costs (saved model: {saved} jobs per 100 clicks). Change them in Advanced.",
+        "breakEvenLine": "You need about {jobs} jobs a month to cover fixed costs.",
+        "breakEvenNever": "At these numbers each job loses money, so more jobs won't cover fixed costs.",
+        "inputs": {
+          "budget": "Monthly ad budget",
+          "cpc": "Cost per click",
+          "jobsPer100": "Jobs per 100 clicks"
+        },
+        "results": {
+          "jobs": "Jobs per month",
+          "adCostPerJob": "Ad cost per job",
+          "earnPerJob": "We earn per job",
+          "profitPerJob": "Profit per job",
+          "monthlyProfit": "Monthly profit",
+          "breakEven": "Break-even jobs"
+        }
+      }
     },
     "today": {
       "lead": "What needs a person now, and how today is going in your markets.",
@@ -2229,6 +2273,12 @@
         "net": "Net booking fees",
         "rate": "Paid share"
       }
+    },
+    "help": {
+      "about": "About {term}"
+    },
+    "glossary": {
+      "title": "Glossary"
     }
   },
   "emails": {

@@ -7,6 +7,7 @@ import { getAdminContext } from "@/lib/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { setA2pAction } from "@/lib/text-settings-actions";
 import { TemplateForm } from "./template-form";
+import { HelpTh } from "@/components/help/help-th";
 
 const card = "rounded-2xl border bg-card p-4 sm:p-5";
 /** Twilio error codes we explain in plain words; others show the number only. */
@@ -111,9 +112,9 @@ export async function TextsPanel() {
                       "errors",
                     ] as const
                   ).map((c) => (
-                    <th key={c} scope="col" className="py-2 pr-3 font-medium">
+                    <HelpTh help={`col.${c}`} key={c} className="py-2 pr-3 font-medium">
                       {t(`cols.${c}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>

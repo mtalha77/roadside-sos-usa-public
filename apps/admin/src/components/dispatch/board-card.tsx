@@ -51,6 +51,12 @@ export function BoardCardView({
         ) : null}
       </span>
       <span className="w-full truncate text-muted-foreground">{c.area}</span>
+      {/* RSOS-119: what is happening and what to do, in plain words. */}
+      <span
+        className={`w-full ${c.lane === "closing" || tone ? "font-medium" : "text-muted-foreground"}`}
+      >
+        {plainStatus(c, age, labels)}
+      </span>
       <span className="flex w-full flex-wrap items-center gap-2">
         {/* RSOS-110: every request says where it came from; Instant book shows its ceiling. */}
         <Badge tone="neutral">
@@ -79,4 +85,20 @@ export function BoardCardView({
       </span>
     </button>
   );
+}
+
+/** One plain sentence per card: what is happening, and the one thing to do when it needs a hand. */
+function plainStatus(c: BoardCard, age: number | null, labels: Record<string, string>): string {
+  const min = String(Math.max(1, Math.round((age ?? 0) / 60_000)));
+  const fill = (k: string) =>
+    (labels[k] ?? "")
+      .replace("{min}", min)
+      .replace("{count}", String(c.quotes ?? 0))
+      .replace("{provider}", c.provider ?? "");
+  if (c.lane === "closing") return fill("status.closing");
+  if (c.lane === "new" || (c.lane === "quoting" && !c.quotes)) return fill("status.noQuotes");
+  if (c.lane === "quoting") return fill("status.quoting");
+  if (c.lane === "picked") return fill("status.picked");
+  if (c.lane === "en_route") return fill("status.en_route");
+  return fill("status.on_site");
 }

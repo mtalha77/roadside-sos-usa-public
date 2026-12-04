@@ -247,3 +247,67 @@ export function buildFunnel(raw: Record<FunnelStep, number>): {
   }
   return { rows, broken };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Simple view (RSOS-119 D): three inputs on top of a market's saved model.
+// ---------------------------------------------------------------------------------------------
+
+export type SimpleInputs = {
+  /** Monthly ad budget, USD. */
+  budget: number;
+  /** Cost per click, USD. */
+  costPerClick: number;
+  /** Booked jobs per 100 ad clicks (17 = 25% send a request x 70% get booked). */
+  jobsPer100: number;
+};
+
+export type SimpleResult = {
+  jobs: number;
+  adCostPerJob: number | null;
+  earnPerJob: number;
+  profitPerJob: number | null;
+  monthlyProfit: number;
+  breakEvenJobs: number | null;
+};
+
+/** The saved model with the three simple inputs applied (everything else stays as saved). */
+export function applySimple(base: EconomicsInputs, s: SimpleInputs): EconomicsInputs {
+  const rate = Math.min(1, Math.max(0, s.jobsPer100 / 100));
+  const toRequest = base.clickToRequest > 0 ? base.clickToRequest : 1;
+  const acceptance = Math.min(1, rate / toRequest);
+  return {
+    ...base,
+    monthlyBudget: s.budget,
+    costPerClick: s.costPerClick,
+    // Keep the saved click-to-request share when it allows the rate; otherwise carry it all.
+    clickToRequest: rate / toRequest > 1 ? rate : toRequest,
+    acceptance: rate / toRequest > 1 ? 1 : acceptance,
+  };
+}
+
+/** The six numbers of the simple view, from the same model as the full table. */
+export function simpleEconomics(
+  base: EconomicsInputs,
+  s: SimpleInputs,
+  fixedCosts?: number,
+): SimpleResult {
+  const i = applySimple(base, s);
+  const r = computeEconomics(i, fixedCosts ?? i.fixedCosts);
+  const bookingPer = (i.bookingFee ?? 0) * (i.bookingFeeShare ?? 1) * (1 - i.paymentFeeShare);
+  return {
+    jobs: r.accepted,
+    adCostPerJob: r.adCostPerAccepted,
+    earnPerJob: r.weightedFee,
+    profitPerJob:
+      r.adCostPerAccepted === null
+        ? null
+        : r.weightedFee * (1 - i.paymentFeeShare) + bookingPer - r.adCostPerAccepted,
+    monthlyProfit: r.profit,
+    breakEvenJobs: r.breakEvenAccepted,
+  };
+}
+
+/** The current jobs per 100 clicks of a saved model (its default for the simple slider). */
+export function jobsPer100Of(i: EconomicsInputs): number {
+  return i.clickToRequest * i.acceptance * 100;
+}

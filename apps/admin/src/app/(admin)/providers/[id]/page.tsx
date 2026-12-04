@@ -19,6 +19,7 @@ import { demoNow } from "@/lib/demo-clock";
 import { setProviderStatusAction } from "@/lib/provider-status-actions";
 import { demoDocuments, demoProviderFromId } from "@/lib/providers";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { Help } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 const card = "rounded-2xl border bg-card p-4 sm:p-5";
@@ -230,10 +231,26 @@ export default async function ProviderDetailPage({
         <Badge tone="outline">{t("demo")}</Badge>
       </header>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label={t("jobsWon")} value={String(won.length)} />
-        <StatCard label={t("rating")} value={p.provider.rating?.toFixed(1) ?? "—"} />
-        <StatCard label={t("trucks")} value={String(p.provider.trucks)} />
-        <StatCard label={t("feesPaid")} value={money(won.reduce((a, j) => a + j.feeCents, 0))} />
+        <StatCard
+          help={<Help id="kpi.jobsWon" />}
+          label={t("jobsWon")}
+          value={String(won.length)}
+        />
+        <StatCard
+          help={<Help id="kpi.rating" />}
+          label={t("rating")}
+          value={p.provider.rating?.toFixed(1) ?? "—"}
+        />
+        <StatCard
+          help={<Help id="kpi.trucks" />}
+          label={t("trucks")}
+          value={String(p.provider.trucks)}
+        />
+        <StatCard
+          help={<Help id="kpi.feesPaid" />}
+          label={t("feesPaid")}
+          value={money(won.reduce((a, j) => a + j.feeCents, 0))}
+        />
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex flex-col gap-4">

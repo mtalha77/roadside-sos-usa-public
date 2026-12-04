@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PriceChange } from "@/components/pricing/price-change";
 import { getAdminContext } from "@/lib/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +63,7 @@ export default async function PricingPage() {
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="pricing" />
       {rows.length === 0 ? <EmptyState title={t("none")} /> : null}
       {markets.map((m) => {
         const mine = rows.filter((r) => r.market_id === m.id);
@@ -94,9 +96,9 @@ export default async function PricingPage() {
                 <thead className="border-b text-left text-muted-foreground">
                   <tr>
                     {["service", "range", "fee", "proFee", "featured", "since"].map((k) => (
-                      <th key={k} scope="col" className="px-4 py-3 font-medium">
+                      <HelpTh help={`col.${k}`} key={k} className="px-4 py-3 font-medium">
                         {t(`cols.${k}`)}
-                      </th>
+                      </HelpTh>
                     ))}
                   </tr>
                 </thead>

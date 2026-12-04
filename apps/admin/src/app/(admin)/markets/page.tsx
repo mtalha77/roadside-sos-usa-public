@@ -2,6 +2,7 @@ import { Badge } from "@rsos/ui/badge";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { getAdminContext } from "@/lib/admin";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,7 @@ export default async function MarketsPage() {
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="markets" />
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ctx.markets.map((m) => (
           <li key={m.slug}>

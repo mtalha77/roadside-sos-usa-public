@@ -1,6 +1,7 @@
 import { formatCurrency, type Locale } from "@rsos/i18n";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { BookingFeeRow } from "@/lib/booking-report";
+import { HelpTh } from "@/components/help/help-th";
 
 /**
  * Picked and "Paid booking fee" per market (RSOS-117), with refunds and net booking fee revenue.
@@ -35,9 +36,9 @@ export async function BookingFeeTable({
             <thead className="border-b text-left text-muted-foreground">
               <tr>
                 {cols.map((k) => (
-                  <th key={k} scope="col" className="py-2 pr-3 font-medium">
+                  <HelpTh help={`col.${k}`} key={k} className="py-2 pr-3 font-medium">
                     {t(`cols.${k}`)}
-                  </th>
+                  </HelpTh>
                 ))}
               </tr>
             </thead>

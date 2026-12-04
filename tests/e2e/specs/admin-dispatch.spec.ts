@@ -22,7 +22,7 @@ test.describe("admin dispatch board", () => {
     await signInAsDemo(page, base!, "Dispatcher");
     await page.goto(new URL("/dispatch", base).toString());
     await expect(page.getByRole("heading", { name: "Dispatch board", level: 1 })).toBeVisible();
-    for (const lane of ["New", "Quoting", "Picked", "On the way", "On site", "Needs closing"])
+    for (const lane of ["New", "Getting quotes", "Booked", "On the way", "On site", "Needs help"])
       await expect(
         page.getByRole("heading", { name: new RegExp(`^${lane}`), level: 2 }),
       ).toBeVisible();

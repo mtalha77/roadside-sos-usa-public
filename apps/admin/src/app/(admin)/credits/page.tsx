@@ -18,6 +18,7 @@ import {
   setSignupBonusAction,
 } from "@/lib/credit-actions";
 import { getCredits, previewCampaign } from "@/lib/credits";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -113,7 +114,7 @@ export default async function CreditsPage({
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("lead")}</p>
+        <PageIntro page="credits" />
       </header>
       {done ? <Alert tone="success" title={done} /> : null}
       {error ? <Alert tone="critical" title={error} /> : null}
@@ -713,9 +714,9 @@ export default async function CreditsPage({
                       "action",
                     ] as const
                   ).map((k) => (
-                    <th key={k} scope="col" className="py-2 pr-3 font-medium">
+                    <HelpTh help={`col.${k}`} key={k} className="py-2 pr-3 font-medium">
                       {t(`recent.cols.${k}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>
@@ -797,9 +798,9 @@ export default async function CreditsPage({
                       "revenue",
                     ] as const
                   ).map((k) => (
-                    <th key={k} scope="col" className="py-2 pr-3 font-medium">
+                    <HelpTh help={`col.${k}`} key={k} className="py-2 pr-3 font-medium">
                       {t(`report.cols.${k}`)}
-                    </th>
+                    </HelpTh>
                   ))}
                 </tr>
               </thead>

@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { IntroEditor } from "@/components/content/intro-editor";
 import { getAdminContext } from "@/lib/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { PageIntro } from "@/components/help/help";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,7 @@ export default async function ContentPage() {
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageIntro page="content" />
       <p className="text-muted-foreground">{t("subtitle")}</p>
       {markets.map((m) => (
         <IntroEditor

@@ -5,6 +5,7 @@ import { getAdminContext } from "@/lib/admin";
 import { getMetricData, getServiceNames } from "@/lib/booking-metrics";
 import { loadCampaign } from "@/lib/campaign";
 import { demoNow } from "@/lib/demo-clock";
+import { HelpTh, PageIntro } from "@/components/help/help-th";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +66,7 @@ export default async function CampaignPage({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <PageIntro page="campaign" />
           <p className="text-sm text-muted-foreground">{t("intro", { days })}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -103,13 +105,13 @@ export default async function CampaignPage({
           <table className="w-full min-w-[64rem] text-sm">
             <thead>
               <tr className="border-b text-left">
-                <th scope="col" className="py-2 pr-3 font-medium">
+                <HelpTh help="col.market" className="py-2 pr-3 font-medium">
                   {t("cols.market")}
-                </th>
+                </HelpTh>
                 {cols.map(([k]) => (
-                  <th key={k} scope="col" className="py-2 pr-3 font-medium">
+                  <HelpTh help={`col.${k}`} key={k} className="py-2 pr-3 font-medium">
                     {t(`cols.${k}`)}
-                  </th>
+                  </HelpTh>
                 ))}
               </tr>
             </thead>
